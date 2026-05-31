@@ -46,6 +46,7 @@ flowchart TD
 | Page | What it covers |
 |---|---|
 | [Install in VS Code](Install-in-VS-Code) | Marketplace add, install, first run, doctor |
+| [Run it in any IDE](Run-in-Any-IDE) | Claude Code full install, plus the MCP-only setup for Antigravity, Cursor and Windsurf |
 | [MCP tools](MCP-Tools) | The bundled server and every `cp_` tool |
 | [Lossless compaction](Lossless-Compaction) | The PreCompact digest and the reload |
 | [Memory recall](Memory-Recall) | Signal-ranked relevant recall, not load-everything |

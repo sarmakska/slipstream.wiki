@@ -3,6 +3,7 @@
 **Start here**
 - [Home](Home)
 - [Install in VS Code](Install-in-VS-Code)
+- [Run it in any IDE](Run-in-Any-IDE)
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 
