@@ -1,9 +1,9 @@
 # Run it in any IDE
 
-claudepilot has two layers, and which ones you get depends on the editor.
+slipstream has two layers, and which ones you get depends on the editor.
 
 - The full plugin: skills, hooks, slash commands, persistent memory, lossless compaction, the statusline and the live agent dashboard. This runs inside Claude Code.
-- The MCP tools: the token-saving core (cp_map, cp_symbol, cp_lines and the memory tools). These speak the standard Model Context Protocol and run in any MCP-capable editor, including Antigravity, Cursor and Windsurf.
+- The MCP tools: the token-saving core (sp_map, sp_symbol, sp_lines and the memory tools). These speak the standard Model Context Protocol and run in any MCP-capable editor, including Antigravity, Cursor and Windsurf.
 
 The table below is the short version.
 
@@ -24,21 +24,21 @@ Requirements: Claude Code (the CLI, the VS Code extension or the JetBrains exten
 In the Claude Code chat:
 
 ```
-/plugin marketplace add sarmakska/claudepilot
-/plugin install claudepilot
+/plugin marketplace add sarmakska/slipstream
+/plugin install slipstream
 ```
 
 Reload if prompted, then open your project and build the map once:
 
 ```
-/claudepilot:map
+/slipstream:map
 ```
 
 From there, work as normal and use the commands when you want them:
 
-- `/claudepilot:doctor` verifies the whole install and prints a pass or fail line per check.
-- `/claudepilot:status` shows the plan, the context budget and the mind map.
-- `/claudepilot:remember` and `/claudepilot:recall` write and read durable memory.
+- `/slipstream:doctor` verifies the whole install and prints a pass or fail line per check.
+- `/slipstream:status` shows the plan, the context budget and the mind map.
+- `/slipstream:remember` and `/slipstream:recall` write and read durable memory.
 
 At session start the dashboard boots, the memory index loads, and Claude is nudged to read the map before whole files.
 
@@ -49,8 +49,8 @@ Editors like Antigravity, Cursor and Windsurf do not load Claude Code plugins, s
 Build the server once:
 
 ```
-git clone https://github.com/sarmakska/claudepilot
-cd claudepilot
+git clone https://github.com/sarmakska/slipstream
+cd slipstream
 pnpm install
 pnpm build
 ```
@@ -60,9 +60,9 @@ That produces the server entry point at `dist/mcp/index.js`. Register it in your
 ```json
 {
   "mcpServers": {
-    "claudepilot": {
+    "slipstream": {
       "command": "node",
-      "args": ["/absolute/path/to/claudepilot/dist/mcp/index.js"]
+      "args": ["/absolute/path/to/slipstream/dist/mcp/index.js"]
     }
   }
 }
@@ -79,15 +79,15 @@ That produces the server entry point at `dist/mcp/index.js`. Register it in your
 
 Once the server loads, the agent has these tools:
 
-- `cp_map`: the compact project map, files and exported symbols and a one-line purpose, no file contents.
-- `cp_symbol`: the source of a single declaration, used instead of reading a whole file.
-- `cp_lines`: a specific line range.
-- `cp_search`: locations matching a query, not contents.
-- `cp_remember`, `cp_recall`, `cp_forget`: the memory store as tools.
-- `cp_budget`: the current context budget.
-- `cp_mindmap`: the project mind map as Mermaid.
+- `sp_map`: the compact project map, files and exported symbols and a one-line purpose, no file contents.
+- `sp_symbol`: the source of a single declaration, used instead of reading a whole file.
+- `sp_lines`: a specific line range.
+- `sp_search`: locations matching a query, not contents.
+- `sp_remember`, `sp_recall`, `sp_forget`: the memory store as tools.
+- `sp_budget`: the current context budget.
+- `sp_mindmap`: the project mind map as Mermaid.
 
-Ask the agent to orient with `cp_map` first, then to read single declarations with `cp_symbol` rather than opening whole files. That is where the token saving comes from.
+Ask the agent to orient with `sp_map` first, then to read single declarations with `sp_symbol` rather than opening whole files. That is where the token saving comes from.
 
 ## Troubleshooting
 
@@ -95,4 +95,4 @@ Ask the agent to orient with `cp_map` first, then to read single declarations wi
 - The MCP server does not appear: confirm the path in the config is absolute and points at `dist/mcp/index.js`, that you ran `pnpm build`, and that `node --version` is 20 or newer. Test it directly with `printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' | node dist/mcp/index.js`, which should print the tool list.
 - Node not found: install Node 20 or newer and make sure it is on the PATH the editor uses.
 
-SarmaLinux . sarmalinux.com . https://github.com/sarmakska/claudepilot
+SarmaLinux . sarmalinux.com . https://github.com/sarmakska/slipstream
