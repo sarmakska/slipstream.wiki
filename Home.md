@@ -44,6 +44,18 @@ flowchart TD
   Mem -->|reloaded at session start| Survive[Context survives compaction]
 ```
 
+## v0.6.0 highlights
+
+- **More install paths.** First-class guides for [JetBrains](Install-in-JetBrains), [Cursor](Install-in-Cursor), [Windsurf](Install-in-Windsurf) and [Antigravity](Install-in-Antigravity), alongside the existing [VS Code](Install-in-VS-Code) plugin path.
+- **[Map watcher](Map-Watcher).** Optional `--watch-map` mode keeps the project map in step with the working tree, so scoped reads do not return stale ranges after a rename.
+- **[Token forecast](Token-Forecast).** The statusline now shows how many steps remain before the warn threshold, so compaction happens on your terms.
+- **[Replay export](Replay-Export).** Bundle a session into a portable archive for debugging, sharing or attaching to a bug report.
+- **[Configurable redaction](Configurable-Redaction).** A `.claude/slipstream/redact.json` file with default patterns for the obvious leakers and a clean hook for custom rules.
+- **[Drift detection](Drift-Detection).** Surfaces stale maps, missing references and gauge-versus-truth disagreement as observations with a clear suppression path.
+- **[Per-skill opt %](Per-Skill-Opt).** A breakdown of token savings by skill, so you see which parts of the workflow are pulling their weight.
+- **[CI mode](CI-Mode).** A `--ci` flag that emits JSON-line stdout, exits non-zero on drift, and plugs into GitHub Actions with a few lines of YAML.
+- **[Lessons](Lessons).** Recurring observations collapsed into durable, citable lessons surfaced through `sp_lessons`.
+
 ## Navigation
 
 | Page | What it covers |

@@ -2,9 +2,25 @@
 
 **Start here**
 - [Home](Home)
-- [Install in VS Code](Install-in-VS-Code)
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
+
+**Install paths**
+- [VS Code](Install-in-VS-Code)
+- [JetBrains](Install-in-JetBrains)
+- [Cursor](Install-in-Cursor)
+- [Windsurf](Install-in-Windsurf)
+- [Antigravity](Install-in-Antigravity)
+
+**v0.6.0 features**
+- [Map watcher](Map-Watcher)
+- [Token forecast](Token-Forecast)
+- [Replay export](Replay-Export)
+- [Configurable redaction](Configurable-Redaction)
+- [Drift detection](Drift-Detection)
+- [Per-skill opt %](Per-Skill-Opt)
+- [CI mode](CI-Mode)
+- [Lessons](Lessons)
 
 **Headline features**
 - [MCP tools](MCP-Tools)
