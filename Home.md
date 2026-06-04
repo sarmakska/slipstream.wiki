@@ -44,6 +44,13 @@ flowchart TD
   Mem -->|reloaded at session start| Survive[Context survives compaction]
 ```
 
+## v0.6.1 highlights
+
+- **[Dashboard /api/health](Health-Endpoint).** Every dashboard advertises its version, pid and boot timestamp on a tiny local-only JSON endpoint.
+- **Version-aware restart.** `sp_dashboard` now probes `/api/health`; if the running version is behind the installed build, the old process is signalled and a fresh dashboard takes the port. No more stale UIs after an upgrade.
+- **Stable URL file.** After every start, `<project>/.claude/slipstream/dashboard.url` is written so any caller can find the live URL.
+- **New [doctor](Doctor) checks.** `duplicate-registration` flags slipstream wired via both the plugin and `.mcp.json`. `double-emit` flags `SLIPSTREAM_MCP_EMIT=1` set on top of active hooks. `stale-dashboard` flags a running dashboard whose version is behind the installed package.
+
 ## v0.6.0 highlights
 
 - **More install paths.** First-class guides for [JetBrains](Install-in-JetBrains), [Cursor](Install-in-Cursor), [Windsurf](Install-in-Windsurf) and [Antigravity](Install-in-Antigravity), alongside the existing [VS Code](Install-in-VS-Code) plugin path.
