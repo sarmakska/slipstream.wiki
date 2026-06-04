@@ -3,12 +3,12 @@
 **Start here**
 - [Home](Home)
 - [Install in VS Code](Install-in-VS-Code)
-- [Run it in any IDE](Run-in-Any-IDE)
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 
 **Headline features**
 - [MCP tools](MCP-Tools)
+- [Observation memory & search](Observation-Memory)
 - [Lossless compaction](Lossless-Compaction)
 - [Memory recall](Memory-Recall)
 - [Live agent dashboard](Live-Agent-Dashboard)
