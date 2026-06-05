@@ -44,6 +44,15 @@ flowchart TD
   Mem -->|reloaded at session start| Survive[Context survives compaction]
 ```
 
+## v0.7 highlights
+
+- **[Tabbed dashboard](Dashboard-Tabs).** Five views on one local URL: **Live** (KPI strip, agents, timeline, plan, mind map, per-skill activity), **Project** (project-wide KPIs, 365-day activity heatmap, file leaderboard, kinds donut, lessons grid), **Journal** (per-day digest with prev / today / next nav, six tiles, top files and tools), **Sessions** (open and delete per row, gated behind a modal), **Memory** (full-project observation search with kind filter chips).
+- **Six new project endpoints.** `/api/project/summary`, `/api/project/heatmap`, `/api/project/files`, `/api/project/lessons`, `/api/project/day`, `DELETE /api/sessions/:id`. All bound to `127.0.0.1`.
+- **Windows hook telemetry persists (v0.7.1).** `emit()` writes in-process and every hook awaits it. The detached-spawn-then-exit pattern silently lost every Windows event; observation memory now builds.
+- **MCP-only observation memory populates (v0.7.2).** `foldObservations` gains an opt-in `flushOpen` so the trailing open turn materialises when no closing `stop` event arrives. The four memory-reading `sp_` tools call it in `mcp-only` mode so Cursor, Windsurf and Antigravity see a populated memory the moment they query it.
+- **`serverInfo.version` reads from `package.json` (v0.7.1).** No more hardcoded literal lagging behind real releases.
+- **Doctor `duplicate-registration` false-positive fixed (v0.7.2).** The check now keys off the detected runtime; a FAIL only fires when the Claude Code plugin is actually loaded alongside a `.mcp.json` slipstream entry.
+
 ## v0.6.1 highlights
 
 - **[Dashboard /api/health](Health-Endpoint).** Every dashboard advertises its version, pid and boot timestamp on a tiny local-only JSON endpoint.
