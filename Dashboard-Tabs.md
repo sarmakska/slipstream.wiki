@@ -1,72 +1,58 @@
-# Tabbed dashboard
+# Dashboard views
 
-Available since **v0.7.0**. Five views on one local URL, bound to `127.0.0.1`, fully offline, no CDN. Every byte ships from the local server.
+Four views on one local URL, bound to `127.0.0.1`, fully offline, no CDN. The React app is the single dashboard; an unbuilt checkout serves a small "run the build" stub instead of a second UI.
 
-## Live
+## The office
 
-The view that powered v0.6, kept intact. Six KPI tiles with sparklines (context, optimised, observations, tool calls, files touched, agents). Agents list on the left with task and status. Filterable timeline in the middle, with the kind chip filter (post-tool, pre-tool, plan, etc) on top. Plan, inline-SVG mind map, session work breakdown and per-skill activity panel on the right. Token budget editor inline. Pause / resume the live stream, copy the session id.
+The home view: a live pixel scene of who is doing what. Every open Claude Code tab on the project is a character at a desk in a shared room — carpet, wood desks, glowing monitors, plants — animated by what it is doing right now:
 
-## Project
+- **typing** when editing, **reading** when reading, **running** when a command is going, **thinking / idle** when waiting
+- a **speech bubble** shows the live file it is touching
+- the **monitor glows** while the tab is active and the character dims when it goes quiet
+- **tokens saved** is the hero figure at the top of the floor
 
-The project-wide overview. Six KPIs at the top:
-
-- sessions recorded
-- observations (with the last-activity date)
-- unique files touched
-- optimisation percentage (with tokens saved)
-- durable memories
-- drift flags to review (the tile turns red when non-zero)
-
-Then a **365-day GitHub-style activity heatmap**. Each square is one day; intensity follows observation count. Hovering shows the day and count; clicking jumps to the Journal tab focused on that day.
-
-The bottom row is two panels:
-
-- **File leaderboard** with violet-gradient bars, top 20 by touches across the whole project, with the session count and last-touched date per row
-- **Observations by kind** as an inline-SVG donut chart with a colour-coded legend and a centre total
-
-A **distilled lessons grid** sits below the row, listing topics that recurred across sessions.
-
-## Journal
-
-A per-day digest. Date navigation at the top (prev / today / next plus a date picker). Six tiles for the chosen day:
-
-- observations on the day
-- sessions involved
-- files touched
-- drift flags (the tile turns red when non-zero)
-- distinct tools used
-- distinct skills
-
-Two panels under the tiles: top files for the day with a bar chart, and tools used as colour-coded pills. A sessions-on-this-day list sits at the bottom.
+Click any character to read its **session story** (the digest plus a tight timeline). The floor only shows tabs active in the last few minutes, fed by the cross-tab bus, so what you see is genuinely live. See [[Live-Agent-Dashboard]] for the data path and [[Subagents]] for how the bus coordinates multiple tabs.
 
 ## Sessions
 
-A table of every recorded session. Three columns: id, status (active / past), actions. Per-row actions are `open` (switches the Live tab to that session) and `delete`. Delete is destructive and gated behind a confirmation modal; it removes the event log and observation file for the session.
+Digest-first. Each session is synthesised server-side into **one readable paragraph** with headline counts (prompts, tools, files, exchanges), grouped by day. Open a session to expand a **tight timeline** — what was asked and what was done — rather than a dump of every prompt and tool call. A per-session Markdown report is one click away.
 
-## Memory
+Powered by `/api/session-digest` and `/api/story`.
 
-Full-project observation search. The search box queries every observation across every session. Filter chips above the input narrow by kind (edit, plan, decision, search, map, error, run). Results show id, kind (colour-coded badge), timestamp, score and summary. Click a hit to expand the full detail.
+## What is learned
 
-In v0.7.2, in MCP-only mode the four memory-reading `sp_` tools (`sp_search_memory`, `sp_timeline`, `sp_observations`, `sp_lessons`) call `captureObservations` with `flushOpen: true` against every session before they query, so the dashboard's Memory tab and these tools always see the latest activity even in editors without `stop` hooks.
+The knowledge slipstream has accumulated across sessions, made legible:
+
+- **Habits forming** — instincts tagged *recurring topic* or *hot file*, each with how many times and across how many sessions it has recurred, and a confidence bar with a strength label (forming → strong → established).
+- **Recurring work** — topic clusters with their dominant action, session count and the files involved.
+- **Durable facts** — what has been explicitly remembered, surviving every future session.
+
+The overview summary and its bullets (active areas, most-touched files, last activity) sit at the top.
+
+## Code map
+
+An interactive dependency graph: files as nodes sized by how many files depend on them, imports as edges, the **god nodes** everything flows through ringed in white, colour grouped by area. Search to highlight, scroll to zoom, drag to pan, click a node for its imports and importers.
 
 ## Endpoints
 
-The tabbed UI is wired through the existing `/api/*` surface plus these v0.7.0 additions:
+The views are wired through the `/api/*` surface, including:
 
 | Endpoint | What it returns |
 |---|---|
-| `/api/project/summary` | Project-wide totals: sessions, observations, files, opt %, memories, drift |
-| `/api/project/heatmap?days=N` | One bucket per day for the requested window (default 90) |
-| `/api/project/files?limit=N` | Top files with touches, session count, last-touched timestamp |
-| `/api/project/lessons` | Distilled lessons across the whole project |
-| `/api/project/day?date=YYYY-MM-DD` | Per-day digest powering the Journal tab |
-| `DELETE /api/sessions/:id` | Removes a session's event log and observation file |
+| `/api/overview` | Identity, map areas, recent work, counts, tokens and dollars saved |
+| `/api/agents` | Every session on the bus as a character: thread, files, last tool, derived mood/verb, active flag |
+| `/api/session-digest?session=S` | One-paragraph digest of a session plus headline counts |
+| `/api/story?session=S` | The said-to-did timeline for a session |
+| `/api/memory/overview` | Summary, durable facts, lessons / recurring work |
+| `/api/instincts` | Recurring topics and hot files with confidence |
+| `/api/codegraph` | The dependency graph nodes and edges |
+| `/api/resume?session=S` | Open thread, suggested next, files in flight |
 
 All bound to `127.0.0.1`. No telemetry. No phone home.
 
 ## Related
 
-- [[Live-Agent-Dashboard]] — the SSE event stream the Live tab consumes
+- [[Live-Agent-Dashboard]] — the data path behind the office and the live strip
 - [[Health-Endpoint]] — `/api/health` and the version-aware restart
-- [[Observation-Memory]] — the store the Project, Journal and Memory tabs read from
+- [[Observation-Memory]] — the store the views read from
 - [[Cross-IDE-Support]] — how the same dashboard runs in Cursor, Windsurf, Antigravity, VS Code and JetBrains

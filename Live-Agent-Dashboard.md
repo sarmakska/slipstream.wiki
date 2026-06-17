@@ -6,14 +6,19 @@ In Claude Code it is driven by the plugin hooks. In any other MCP editor (Cursor
 
 Everything stays on the machine: local-only bind, no telemetry, no account, and obvious secrets are redacted before they ever reach disk.
 
-## The panels
+## The views
 
-- **Agents** — every agent and subagent, its status, and the task it is on.
-- **Discussion / activity** — the per-agent stream of prompts, tool calls and results.
-- **Token budget** — a gauge that fills as context is pulled in, with ok/warn/compact zones from `budget.json`, a "set budget" panel (target + thresholds, written to `budget.json`), and a source label: `actual` when the true count was read from the host transcript, `estimated` otherwise. See [Cross-IDE support](Cross-IDE-Support) and [Token efficiency](Token-Efficiency).
-- **Session work** — files touched, a tool-use breakdown, cumulative tokens, and how much slipstream **optimised** (saved tokens and the percentage trimmed versus whole-file reads).
-- **Plan and mind map** — the current plan and a themed Mermaid map of the session.
-- **Memory search** — type a query to search the project's [observation memory](Observation-Memory); click a hit to expand its full detail, fetched lazily.
+The home view is **the office**: a live pixel scene where every open Claude Code tab is a character at a desk, animated by what it is doing right now (typing, reading, running, thinking), with the live file in a speech bubble and tokens saved as the hero figure. Click a character for its session story. The floor is fed by the cross-tab bus and shows only tabs active in the last few minutes.
+
+Liveness is honest because the bus is written **at turn start and on every file tool**, not only when a turn ends — so an agent appears the instant it begins working, carrying its open thread, files in flight and last tool (which drives the animation).
+
+Alongside the office:
+
+- **Sessions** — each session as one synthesised paragraph, expandable into a tight timeline.
+- **What is learned** — durable facts, the habits forming (instincts with strength), and recurring-work patterns.
+- **Code map** — the dependency graph, god nodes ringed.
+
+The full view reference, including endpoints, is in [[Dashboard-Tabs]].
 
 ## How it fits together
 

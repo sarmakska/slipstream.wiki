@@ -1,11 +1,11 @@
 # Skill catalogue
 
-slipstream ships 63 Claude Code agent skills. Each is a `SKILL.md` with valid `name` and `description` frontmatter; each shipping skill carries a verification gate. Run `npx slipstream validate` to list them with live per-category counts.
+slipstream ships 78 Claude Code agent skills. Each is a `SKILL.md` with valid `name` and `description` frontmatter; each shipping skill carries a verification gate. Run `npx slipstream validate` to list them with live per-category counts.
 
 ## Shipping integrations
 
-### frontend (7)
-frontend-vite-react, frontend-tailwind, frontend-router, frontend-forms, frontend-component-library, frontend-responsive-layout, frontend-dark-mode
+### frontend (11)
+frontend-vite-react, frontend-tailwind, frontend-router, frontend-forms, frontend-component-library, frontend-responsive-layout, frontend-dark-mode, frontend-design-system, frontend-hero-section, frontend-motion, frontend-marketing-sections
 
 ### backend (5)
 backend-hono-api, backend-zod-validation, backend-error-handling, backend-rate-limit, backend-openapi
@@ -42,10 +42,10 @@ git-init-repo, git-conventional-commit, git-feature-branch, git-pull-request, gi
 ### memory (3)
 memory-capture, memory-recall, memory-prune
 
-### context (7)
-scoped-read, context-budget, compact-and-offload, think-before-coding, systematic-debugging, brainstorm-spec, write-plan
+### context (18)
+scoped-read, context-budget, compact-and-offload, using-slipstream, think-before-coding, systematic-debugging, brainstorm-spec, write-plan, test-driven-development, verification-before-completion, requesting-code-review, receiving-code-review, subagent-driven-development, finishing-a-branch, writing-skills, executing-plans, dispatching-parallel-agents, using-git-worktrees
 
-The last four are token-discipline workflow skills: `think-before-coding` (surface assumptions, keep changes minimal and surgical, define a verifiable success criterion before editing), `systematic-debugging` (a four-phase root-cause process that stops the guess-and-patch loop), `brainstorm-spec` (refine a vague request into an agreed written spec before coding), and `write-plan` (decompose agreed work into small, independently verifiable tasks).
+These are the token-discipline and methodology skills, original to slipstream. The core loop: `using-slipstream` (recall memory and read the map first, work deliberately, record what is durable), `think-before-coding` (surface assumptions and a verifiable success criterion before editing), `systematic-debugging` (a four-phase root-cause process), `brainstorm-spec` (refine a vague request into an agreed spec), `write-plan` (decompose into small verifiable tasks) and `executing-plans` (work that plan task by task with a checkpoint each). Discipline gates: `test-driven-development`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review`, `finishing-a-branch`. Orchestration: `subagent-driven-development` (one task per agent, review between), `dispatching-parallel-agents` (fan genuinely-independent work out at once) and `using-git-worktrees` (isolate parallel or risky strands). `writing-skills` is the meta-skill for authoring more.
 
 ## Verification gates by example
 
